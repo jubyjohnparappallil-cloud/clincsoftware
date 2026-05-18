@@ -416,9 +416,15 @@ document.addEventListener('click', function (e) {
 
 
 /* ═══════════════════════════════════════════════════════
-   SCROLL-TO-TOP BUTTON
+   SCROLL-TO-TOP BUTTON — ONLY ON INDEX.HTML
 ═══════════════════════════════════════════════════════ */
 (function () {
+  // Only create scroll-to-top button on index.html (home page)
+  var isHomePage = window.location.pathname === '/' || 
+                   window.location.pathname.endsWith('index.html') || 
+                   window.location.pathname.endsWith('/');
+  if (!isHomePage) return;
+
   var btn = document.createElement('button');
   btn.id = 'scrollTopBtn';
   btn.setAttribute('aria-label', 'Scroll to top');
