@@ -15,6 +15,11 @@
 
 <style>
 body{background:#ffffff !important;background-image:none !important;background-attachment:scroll !important;color:#333333 !important;}
+/* Full-width footer fix */
+html,body{width:100% !important;max-width:100% !important;overflow-x:hidden !important;}
+footer.footer{width:100% !important;max-width:100% !important;margin:0 !important;border-radius:0 !important;display:block !important;}
+footer.footer .footer-main{width:100% !important;max-width:100% !important;margin:0 !important;border-radius:0 !important;}
+footer.footer .footer-bottom{width:100% !important;max-width:100% !important;margin:0 !important;border-radius:0 !important;}
 .page-content{background:#ffffff !important;}
 .top-bar{background:linear-gradient(135deg,#f8faf6,#ffffff);padding:10px 0;text-align:center;border-bottom:1px solid rgba(107,140,62,0.1);position:relative;z-index:1002;}
 .top-bar .container{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:1200px;margin:0 auto;padding:0 24px;}
@@ -127,107 +132,441 @@ body{background:#ffffff !important;background-image:none !important;background-a
     AYURVEDA offers a range of traditional therapies and herbal medicines to balance the bodily principles and to integrate body, mind and spirit. These therapies can be used both to cure various ailments as well as to improve general health (Rejuvenation). The effect of therapies differs with the oil and other ingredients used. Having identified the body constitution (<em>Prakruti</em>) and type of ailment (<em>Vikruti</em>), a suitable type of therapy is carefully selected.
   </div>
 
-  <div class="treatment-cards">
+  <!-- ACCORDION TREATMENTS -->
+  <style>
+    .tx-accordion{max-width:900px;margin:0 auto;}
+    .tx-item{border-bottom:1px solid #e0e0e0;}
+    .tx-header{display:flex;align-items:center;gap:16px;padding:16px 0;cursor:pointer;user-select:none;}
+    .tx-icon{width:36px;height:36px;min-width:36px;background:#8bc34a;color:#fff;font-size:1.3rem;font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:4px;transition:background 0.3s;}
+    .tx-item.open .tx-icon{background:#6B8C3E;}
+    .tx-title{font-family:'Cinzel',serif;font-size:1rem;font-weight:600;color:#2c2c2c;letter-spacing:0.02em;}
+    .tx-item.open .tx-title{color:#6B8C3E;}
+    .tx-body{display:none;padding:0 0 20px 52px;}
+    .tx-item.open .tx-body{display:block;}
+    .tx-desc{font-family:'Raleway',sans-serif;font-size:0.92rem;color:#555;line-height:1.85;margin-bottom:12px;}
+    .tx-meta{font-family:'Raleway',sans-serif;font-size:0.82rem;color:#888;margin-bottom:14px;}
+    .tx-book{display:inline-block;padding:9px 24px;background:#6B8C3E;color:#fff;border-radius:50px;font-family:'Raleway',sans-serif;font-size:0.82rem;font-weight:700;text-decoration:none;transition:all 0.3s;}
+    .tx-book:hover{background:#4a6b2a;transform:translateY(-2px);}
+    @media(max-width:600px){.tx-title{font-size:0.9rem;}.tx-body{padding-left:44px;}}
+  </style>
 
-    <div class="treatment-card">
-      <img src="kizhi.jpg" alt="Abhyanga" class="treatment-card-img"/>
-      <div class="treatment-card-body">
-        <span class="treatment-card-tag">Ayurveda</span>
-        <h3 class="treatment-card-title">Abhyanga</h3>
-        <p class="treatment-card-desc">A traditional full-body massage done with medicated herbal oils by experienced therapists in a synchronized manner for 45 minutes. Treats the whole body physically, mentally and emotionally while balancing the doshas. Relieves joints and muscles from stiffness, increases blood circulation and encourages quick removal of metabolic wastes.</p>
-        <p class="treatment-card-meta">⏱ 45 minutes &nbsp;|&nbsp; Daily or as prescribed</p>
-        <a href="index.html#appointment" class="btn-book">Book Now →</a>
+  <div class="tx-accordion">
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Abhyanga</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">A traditional full-body massage done with medicated herbal oils by experienced therapists in a synchronized manner for 45 minutes. The number of strokes and pressure vary with the condition of the individual. This therapy treats the whole body physically, mentally and emotionally while balancing the doshas. Its rhythmic motion helps to relieve joints and muscles from stiffness and makes all body movements free. Increases blood circulation, encourages quick removal of metabolic wastes, and provides relief to diseases such as anxiety, fatigue, circulatory disorders, rheumatic and arthritic problems, backaches and injuries. Also beneficial in preventing wrinkles, curing Spondylosis, Sleep disorders, Paralysis and improving general well-being.</p>
+        <p class="tx-meta">⏱ 45 minutes &nbsp;|&nbsp; Daily or as prescribed</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
       </div>
     </div>
 
-    <div class="treatment-card">
-      <img src="pizhichil.jpg" alt="Pizhichil" class="treatment-card-img"/>
-      <div class="treatment-card-body">
-        <span class="treatment-card-tag">Kerala Specialty</span>
-        <h3 class="treatment-card-title">Pizhichil (Thailadhara)</h3>
-        <p class="treatment-card-desc">A king among traditional therapies — a beautiful combination of Snehana (oleation) and Swedana (sudation). The whole body is subjected to streams of lukewarm medicated oil with simultaneous soft massage. More than three litres of medicated oil is used. Very useful for rheumatic diseases, arthritis, paralysis, sexual weakness and neurological disorders.</p>
-        <p class="treatment-card-meta">⏱ 60–90 minutes &nbsp;|&nbsp; 7–14 days</p>
-        <a href="index.html#appointment" class="btn-book">Book Now →</a>
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Pizhichil (Thailadhara)</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">A king among traditional therapies — a beautiful combination of Snehana (oleation) and Swedana (sudation). The whole body is subjected to streams of lukewarm medicated oil with simultaneous soft massage. More than three litres of medicated oil is used. Very useful for rheumatic diseases, arthritis, paralysis, sexual weakness and neurological disorders. Highly rejuvenating and deeply nourishing for the entire body.</p>
+        <p class="tx-meta">⏱ 60–90 minutes &nbsp;|&nbsp; 7–14 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
       </div>
     </div>
 
-    <div class="treatment-card">
-      <img src="Nasyam.jpg" alt="Njavarakizhi" class="treatment-card-img"/>
-      <div class="treatment-card-body">
-        <span class="treatment-card-tag">Kerala Specialty</span>
-        <h3 class="treatment-card-title">Njavarakizhi</h3>
-        <p class="treatment-card-desc">A massage with small cotton cloth boluses filled with cooked Njavara rice after a liberal application of medicated oil. The rice is cooked in cow's milk and herbal decoction. Highly rejuvenating and nourishing — strengthens the nervous system and improves the overall appearance of the skin. Effective for neurological disorders, rheumatism and arthritis.</p>
-        <p class="treatment-card-meta">⏱ 60–90 minutes &nbsp;|&nbsp; 7–14 days</p>
-        <a href="index.html#appointment" class="btn-book">Book Now →</a>
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Njavarakizhi</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">A massage with small cotton cloth boluses filled with cooked Njavara rice after a liberal application of medicated oil. The rice is cooked in cow's milk and herbal decoction. Highly rejuvenating and nourishing — strengthens the nervous system and improves the overall appearance of the skin. Effective for neurological disorders, rheumatism and arthritis.</p>
+        <p class="tx-meta">⏱ 60–90 minutes &nbsp;|&nbsp; 7–14 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
       </div>
     </div>
 
-    <div class="treatment-card">
-      <img src="Dhara.jpg" alt="Shirodhara" class="treatment-card-img"/>
-      <div class="treatment-card-body">
-        <span class="treatment-card-tag">Ayurveda</span>
-        <h3 class="treatment-card-title">Shirodhara</h3>
-        <p class="treatment-card-desc">A continuous stream of warm medicated oil poured over the forehead in a rhythmic flow. Profoundly calming for the nervous system and mind. Highly effective for stress, anxiety, insomnia, migraine, hypertension and neurological conditions. One of the most iconic and deeply healing of all Ayurvedic therapies.</p>
-        <p class="treatment-card-meta">⏱ 45–60 minutes &nbsp;|&nbsp; 7–21 days</p>
-        <a href="index.html#appointment" class="btn-book">Book Now →</a>
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Elakizhi (Pathrapotala Sweda)</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">Begins with the application of suitable medicated oil to the entire body. The body is then subjected to profuse sweating through a massage with boluses of fresh leaves and herbal powders. Highly effective for diseases of the musculoskeletal system, arthritis, spondylosis and sports injuries.</p>
+        <p class="tx-meta">⏱ 45–60 minutes &nbsp;|&nbsp; 7–14 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
       </div>
     </div>
 
-    <div class="treatment-card">
-      <img src="shirovasthi.jpg" alt="Shirovasthi" class="treatment-card-img"/>
-      <div class="treatment-card-body">
-        <span class="treatment-card-tag">Ayurveda</span>
-        <h3 class="treatment-card-title">Shirovasthi</h3>
-        <p class="treatment-card-desc">Medicated oil is poured over a leather cap kept on the head and retained for a prescribed period. Very effective for headache, hair falling, burning sensation and treatments of other diseases of ear, nose and throat. Deeply nourishes the nervous system and brain tissues.</p>
-        <p class="treatment-card-meta">⏱ 45–60 minutes &nbsp;|&nbsp; 7 days</p>
-        <a href="index.html#appointment" class="btn-book">Book Now →</a>
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Udwarthanam</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">A deep dry powder massage performed in the opposite direction of hair follicles. The herbal powder mixture is rubbed vigorously over the body to break down fat deposits, improve skin texture and stimulate the lymphatic system. Highly effective for obesity, diabetes, skin diseases, paralysis and rheumatic conditions. Improves blood circulation and gives the skin a healthy glow.</p>
+        <p class="tx-meta">⏱ 45–60 minutes &nbsp;|&nbsp; 7–14 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
       </div>
     </div>
 
-    <div class="treatment-card">
-      <img src="flower.jpg" alt="Elakizhi" class="treatment-card-img"/>
-      <div class="treatment-card-body">
-        <span class="treatment-card-tag">Kerala Specialty</span>
-        <h3 class="treatment-card-title">Elakizhi (Pathrapotala Sweda)</h3>
-        <p class="treatment-card-desc">Begins with the application of suitable medicated oil to the entire body. The body is then subjected to profuse sweating through a massage with boluses of fresh leaves and herbal powders. Highly effective for diseases of the musculoskeletal system, arthritis, spondylosis and sports injuries.</p>
-        <p class="treatment-card-meta">⏱ 45–60 minutes &nbsp;|&nbsp; 7–14 days</p>
-        <a href="index.html#appointment" class="btn-book">Book Now →</a>
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Choorna Swedam (Podikkizhi)</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">A sudation therapy using boluses filled with herbal powders. The boluses are heated and applied over the body to induce sweating and relieve pain. Highly effective for musculoskeletal disorders, arthritis, spondylosis, obesity and neurological conditions. The herbal powders penetrate deep into the tissues, reducing inflammation and stiffness.</p>
+        <p class="tx-meta">⏱ 45–60 minutes &nbsp;|&nbsp; 7–14 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
       </div>
     </div>
 
-    <div class="treatment-card">
-      <img src="Medicine.jpg" alt="Nasyam" class="treatment-card-img"/>
-      <div class="treatment-card-body">
-        <span class="treatment-card-tag">Ayurveda</span>
-        <h3 class="treatment-card-title">Nasyam</h3>
-        <p class="treatment-card-desc">Treatment done for certain types of paralysis, headaches, mental disorders etc., in which herbal juices and medicated oils are administered through the nostrils. Highly effective for sinusitis, migraine, cervical spondylosis and neurological conditions of the head and neck region.</p>
-        <p class="treatment-card-meta">⏱ 30–45 minutes &nbsp;|&nbsp; 7–14 days</p>
-        <a href="index.html#appointment" class="btn-book">Book Now →</a>
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Kaadi Dhara</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">A specialised dhara treatment where warm medicated buttermilk or herbal decoctions are poured in a continuous stream over the body or forehead. Highly effective for skin diseases, psoriasis, eczema, stress-related disorders and burning sensations. The cooling and soothing properties of the liquid provide deep relief to inflamed tissues.</p>
+        <p class="tx-meta">⏱ 45–60 minutes &nbsp;|&nbsp; 7–14 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
       </div>
     </div>
 
-    <div class="treatment-card">
-      <img src="ritual3.jpg" alt="Panchakarma" class="treatment-card-img"/>
-      <div class="treatment-card-body">
-        <span class="treatment-card-tag">Detox Programme</span>
-        <h3 class="treatment-card-title">Panchakarma</h3>
-        <p class="treatment-card-desc">The classical five-fold purification therapy — a comprehensive detoxification and rejuvenation programme. Removes deep-seated toxins and restores the body's natural balance and vitality. The five procedures are Vamana, Virechana, Anuvasana, Niruha and Nasya. Effective even for otherwise incurable diseases.</p>
-        <p class="treatment-card-meta">⏱ Full programme &nbsp;|&nbsp; 7–21 days</p>
-        <a href="index.html#appointment" class="btn-book">Book Now →</a>
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Shirodhara</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">A continuous stream of warm medicated oil poured over the forehead in a rhythmic flow. Profoundly calming for the nervous system and mind. Highly effective for stress, anxiety, insomnia, migraine, hypertension and neurological conditions. One of the most iconic and deeply healing of all Ayurvedic therapies.</p>
+        <p class="tx-meta">⏱ 45–60 minutes &nbsp;|&nbsp; 7–21 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
       </div>
     </div>
 
-    <div class="treatment-card">
-      <img src="herbal.jpg" alt="Herbal Steam Bath" class="treatment-card-img"/>
-      <div class="treatment-card-body">
-        <span class="treatment-card-tag">Ayurveda</span>
-        <h3 class="treatment-card-title">Herbal Steam Bath</h3>
-        <p class="treatment-card-desc">A medicated steam bath using a decoction of specific herbs. Opens the pores, removes toxins through sweat, relieves body pain and stiffness, improves blood circulation and promotes weight loss. Often used as a preparatory procedure before other Ayurvedic treatments.</p>
-        <p class="treatment-card-meta">⏱ 20–30 minutes &nbsp;|&nbsp; As prescribed</p>
-        <a href="index.html#appointment" class="btn-book">Book Now →</a>
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Ksheeradhara</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">A continuous stream of medicated milk poured over the body or forehead. The milk is prepared by boiling with specific herbs. Deeply nourishing and cooling — highly effective for burning sensations, skin diseases, stress, insomnia, hypertension and neurological disorders. Rejuvenates the body and mind, improves skin complexion and provides deep relaxation.</p>
+        <p class="tx-meta">⏱ 45–60 minutes &nbsp;|&nbsp; 7–14 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
       </div>
     </div>
 
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Kadeevasthy (Kativasthi)</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">Warm medicated oil is retained over the lower back within a specially constructed dough boundary for a prescribed period. The heat and medicinal properties of the oil penetrate deep into the lumbar region, relieving pain, stiffness and inflammation. Highly effective for lower back pain, lumbar spondylosis, disc prolapse, sciatica and degenerative spine conditions.</p>
+        <p class="tx-meta">⏱ 45–60 minutes &nbsp;|&nbsp; 7–14 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Urovasthy (Urovasthi)</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">Warm medicated oil is retained over the chest region within a dough boundary. Deeply nourishing for the heart and lungs. Highly effective for respiratory disorders, asthma, bronchitis, chest pain, cardiac conditions and muscular chest pain. Strengthens the heart muscles, improves lung capacity and relieves tightness in the chest.</p>
+        <p class="tx-meta">⏱ 45 minutes &nbsp;|&nbsp; 7 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Greevavasthi</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">Warm medicated oil is retained over the neck and cervical region within a dough boundary. The medicated oil penetrates deep into the cervical vertebrae and surrounding muscles, relieving pain, stiffness and inflammation. Highly effective for cervical spondylosis, neck pain, frozen shoulder, headaches and neurological conditions of the upper limbs.</p>
+        <p class="tx-meta">⏱ 45 minutes &nbsp;|&nbsp; 7–14 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Herbal Steam Bath</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">A medicated steam bath using a decoction of specific herbs. Opens the pores, removes toxins through sweat, relieves body pain and stiffness, improves blood circulation and promotes weight loss. Often used as a preparatory procedure before other Ayurvedic treatments.</p>
+        <p class="tx-meta">⏱ 20–30 minutes &nbsp;|&nbsp; As prescribed</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Shirovasthi</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">Medicated oil is poured over a leather cap kept on the head and retained for a prescribed period. Very effective for headache, hair falling, burning sensation and treatments of other diseases of ear, nose and throat. Deeply nourishes the nervous system and brain tissues.</p>
+        <p class="tx-meta">⏱ 45–60 minutes &nbsp;|&nbsp; 7 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Thakradhara</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">A continuous stream of medicated buttermilk poured over the forehead in a rhythmic flow. The buttermilk is prepared with specific herbs and has a deeply cooling and calming effect on the nervous system. Highly effective for psoriasis, eczema, stress, insomnia, hypertension, premature greying of hair and burning sensations of the scalp and body.</p>
+        <p class="tx-meta">⏱ 45–60 minutes &nbsp;|&nbsp; 7–14 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Nethratharpana (Netra Tarpana)</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">Medicated ghee is retained over the eyes within a dough boundary for a prescribed period. The warm medicated ghee nourishes and strengthens the eye tissues, improves vision and relieves eye strain. Highly effective for dry eyes, computer vision syndrome, refractive errors, early cataract, glaucoma and degenerative eye conditions.</p>
+        <p class="tx-meta">⏱ 30–45 minutes &nbsp;|&nbsp; 7 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Gandusha</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">The mouth is filled completely with medicated oil or herbal decoction and retained for a prescribed period without gargling. Highly effective for dental diseases, gum problems, tooth sensitivity, bad breath, dry mouth, jaw pain and TMJ disorders. Strengthens the teeth and gums, improves voice quality and nourishes the facial tissues.</p>
+        <p class="tx-meta">⏱ 15–20 minutes &nbsp;|&nbsp; As prescribed</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Kabalam</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">Medicated oil or herbal decoction is held in the mouth and gargled for a prescribed period. Highly effective for throat infections, tonsillitis, voice disorders, dental problems and oral hygiene. Strengthens the throat muscles, improves voice clarity and prevents oral diseases.</p>
+        <p class="tx-meta">⏱ 10–15 minutes &nbsp;|&nbsp; As prescribed</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Vamana (Therapeutic Emesis)</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">One of the five classical Panchakarma procedures — medicated emesis to eliminate excess Kapha dosha from the body. After proper preparation with oleation and sudation therapies, specific herbal medicines are administered to induce controlled vomiting. Highly effective for asthma, bronchitis, skin diseases, obesity, diabetes and chronic respiratory conditions.</p>
+        <p class="tx-meta">⏱ Full day procedure &nbsp;|&nbsp; As prescribed</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Virechana (Therapeutic Purgation)</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">One of the five classical Panchakarma procedures — medicated purgation to eliminate excess Pitta dosha from the body. After proper preparation, specific herbal laxatives are administered to cleanse the gastrointestinal tract. Highly effective for skin diseases, liver disorders, digestive problems, gynaecological conditions, diabetes and inflammatory conditions.</p>
+        <p class="tx-meta">⏱ Full day procedure &nbsp;|&nbsp; As prescribed</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Snehavasthy (Oil Enema)</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">One of the Panchakarma procedures — medicated oil or ghee is administered as an enema to nourish and lubricate the colon. Highly effective for Vata disorders, constipation, neurological conditions, arthritis, lower back pain and degenerative diseases. Deeply nourishing for the nervous system and musculoskeletal tissues.</p>
+        <p class="tx-meta">⏱ As prescribed &nbsp;|&nbsp; 7–14 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Kashayavasthy (Decoction Enema)</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">One of the Panchakarma procedures — a medicated herbal decoction enema used to cleanse and detoxify the colon. Highly effective for Vata disorders, constipation, bloating, neurological conditions, arthritis and metabolic disorders. Works synergistically with Snehavasthy in the classical Vasti treatment protocol.</p>
+        <p class="tx-meta">⏱ As prescribed &nbsp;|&nbsp; 7–14 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Nasya</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">Treatment done for certain types of paralysis, headaches, mental disorders etc., in which herbal juices and medicated oils are administered through the nostrils. Highly effective for sinusitis, migraine, cervical spondylosis and neurological conditions of the head and neck region.</p>
+        <p class="tx-meta">⏱ 30–45 minutes &nbsp;|&nbsp; 7–14 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Head &amp; Face Massage</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">A specialised massage of the head, face and neck using medicated oils. Relieves tension headaches, migraine, stress and anxiety. Improves blood circulation to the scalp, nourishes hair follicles and promotes hair growth. Highly effective for hair fall, premature greying, dandruff, insomnia and mental fatigue.</p>
+        <p class="tx-meta">⏱ 30–45 minutes &nbsp;|&nbsp; As prescribed</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Sneha Panam</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">Internal administration of medicated ghee or oil in gradually increasing doses as a preparatory procedure for Panchakarma. The medicated ghee lubricates the internal channels, loosens deep-seated toxins and prepares the body for the main purification procedures. Also used therapeutically for digestive disorders, skin diseases and neurological conditions.</p>
+        <p class="tx-meta">⏱ Morning procedure &nbsp;|&nbsp; 5–7 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Upanaham (Herbal Poultice)</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">A medicated herbal paste is applied over the affected area and bandaged with leaves for a prescribed period. The herbal ingredients penetrate deep into the tissues, reducing inflammation, pain and swelling. Highly effective for joint pain, arthritis, sports injuries, swellings, skin diseases and localised inflammatory conditions.</p>
+        <p class="tx-meta">⏱ Applied overnight &nbsp;|&nbsp; 7–14 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Pichu</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">A cotton pad soaked in warm medicated oil is placed over the affected area — commonly the head, spine or joints — and retained for a prescribed period. The continuous application of warm medicated oil provides deep nourishment and relief. Highly effective for spinal disorders, joint pain, headaches, hair loss and scalp conditions.</p>
+        <p class="tx-meta">⏱ 45–60 minutes &nbsp;|&nbsp; 7–14 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Ksheeradhoomam</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">Medicated steam generated from a decoction of milk and herbs is directed over the face and body. Highly effective for facial paralysis, Bell's palsy, speech disorders, neurological conditions of the face and neck, and skin diseases. The warm medicated steam opens the channels, nourishes the tissues and improves nerve function.</p>
+        <p class="tx-meta">⏱ 30–45 minutes &nbsp;|&nbsp; 7–14 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Lepam (Herbal Body Pack)</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">A medicated herbal paste is applied over the entire body or specific areas. The herbs are selected based on the individual's condition and constitution. Highly effective for skin diseases, psoriasis, eczema, acne, pigmentation, joint inflammation and localised pain. Detoxifies the skin, improves complexion and provides deep therapeutic benefits.</p>
+        <p class="tx-meta">⏱ 30–45 minutes &nbsp;|&nbsp; As prescribed</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="tx-item">
+      <div class="tx-header" onclick="txToggle(this)">
+        <div class="tx-icon">+</div>
+        <span class="tx-title">Panchakarma</span>
+      </div>
+      <div class="tx-body">
+        <p class="tx-desc">The classical five-fold purification therapy — a comprehensive detoxification and rejuvenation programme. Removes deep-seated toxins and restores the body's natural balance and vitality. The five procedures are Vamana, Virechana, Anuvasana, Niruha and Nasya. Effective even for otherwise incurable diseases.</p>
+        <p class="tx-meta">⏱ Full programme &nbsp;|&nbsp; 7–21 days</p>
+        <a href="index.html#appointment" class="tx-book">Book Now →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+  function txToggle(header) {
+    var item = header.parentElement;
+    var icon = header.querySelector('.tx-icon');
+    var isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.tx-item').forEach(function(i){
+      i.classList.remove('open');
+      i.querySelector('.tx-icon').textContent = '+';
+    });
+    // Open clicked if it was closed
+    if (!isOpen) {
+      item.classList.add('open');
+      icon.textContent = '−';
+    }
+  }
+  </script>
+  <!-- EFFECTIVE TREATMENTS FOR -->
+  <div style="margin-top:60px;padding:56px 0;">
+    <h2 style="font-family:'Cinzel',serif;font-size:1.1rem;font-weight:700;color:#6B8C3E;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:32px;">Effective Ayurveda Treatments For</h2>
+    <div class="conditions-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid #ddd;">
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Rheumatism</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Osteo Arthritis</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Gouty Arthritis</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Cervical Spondylosis</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Frozen Shoulder</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Back Pain</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Obesity</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Psychosomatic Disorders</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Eczema</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Low Back Ache</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Chronic Cough</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Migraine</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Sinusitis</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Allergic Diseases</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Psoriasis</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Bowel Disorders</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Piles</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Constipation</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Anxiety</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Stress and Sleeplessness</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Depression</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Diabetes</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Hypertension</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Degenerative Nerve Diseases</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">PCOD</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Menstrual Abnormalities</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Acne</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Hair Fall &amp; Dandruff</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Paralysis</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Skin Diseases</div>
+      <div style="padding:14px 18px;border:1px solid #ddd;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#333;">Lifestyle Disorders</div>
+    </div>
   </div>
 
   <!-- CTA -->
@@ -247,7 +586,7 @@ body{background:#ffffff !important;background-image:none !important;background-a
 .footer-locations{padding:60px 0 40px;border-bottom:1px solid rgba(0,0,0,0.08)}
 .footer-grid{display:grid !important;grid-template-columns:1.8fr 1fr 1fr 1.8fr !important;gap:40px !important;}
 .footer-brand{padding-right:20px}
-.footer-brand img{height:80px;margin-bottom:16px;background:#fff;padding:12px 20px;border-radius:14px;border:2px solid rgba(107,140,62,0.15);box-shadow:0 4px 16px rgba(0,0,0,0.06);}
+.footer-brand img{height:auto;width:280px;max-width:320px;object-fit:contain;margin-bottom:16px;background:#fff;padding:14px 24px;border-radius:14px;border:2px solid rgba(107,140,62,0.15);box-shadow:0 4px 16px rgba(0,0,0,0.06);}
 .footer-brand p{font-family:'Raleway',sans-serif;font-size:0.88rem;line-height:1.8;color:#666 !important;margin-bottom:24px;max-width:280px}
 .footer-social{display:flex;gap:10px}
 .footer-social a{width:40px;height:40px;border-radius:12px;background:#fff !important;border:1px solid rgba(107,140,62,0.15) !important;display:flex;align-items:center;justify-content:center;color:#6B8C3E !important;font-size:0.95rem;transition:all 0.3s;text-decoration:none;}
@@ -269,6 +608,7 @@ body{background:#ffffff !important;background-image:none !important;background-a
 .footer-top-arrow{position:absolute;right:0;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:#8bc34a !important;color:#fff !important;display:flex;align-items:center;justify-content:center;font-size:0.85rem;text-decoration:none;transition:all 0.3s;box-shadow:0 2px 10px rgba(0,0,0,0.2);}
 .footer-top-arrow:hover{background:#6B8C3E !important;transform:translateY(-50%) translateY(-3px);}
 @media(max-width:768px){.footer-grid{grid-template-columns:1fr !important;gap:32px !important;}.maps-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){.conditions-grid{grid-template-columns:repeat(2,1fr) !important;}}
 </style>
 
 <footer class="footer">

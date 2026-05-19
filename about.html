@@ -10,8 +10,16 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
   <link rel="stylesheet" href="styles.css"/>
   <link rel="stylesheet" href="page-styles.css"/>
-  <style>
+<style>
 body{background:#ffffff !important;background-image:none !important;background-attachment:scroll !important;color:#333333 !important;}
+/* Full-width footer fix */
+html,body{width:100% !important;max-width:100% !important;overflow-x:hidden !important;}
+footer.footer{width:100% !important;max-width:100% !important;margin:0 !important;border-radius:0 !important;display:block !important;}
+footer.footer .footer-main{width:100% !important;max-width:100% !important;margin:0 !important;border-radius:0 !important;}
+footer.footer .footer-bottom{width:100% !important;max-width:100% !important;margin:0 !important;border-radius:0 !important;}
+footer.footer{position:relative !important;left:50% !important;right:50% !important;width:100vw !important;max-width:none !important;margin-left:-50vw !important;margin-right:-50vw !important;}
+footer.footer .footer-main,
+footer.footer .footer-bottom{width:100% !important;max-width:none !important;}
 .page-content{background:#ffffff !important;}
     /* ── About page specific styles ── */
     .about-story-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-bottom:72px}
@@ -195,6 +203,7 @@ body{background:#ffffff !important;background-image:none !important;background-a
 
 <!-- MAIN CONTENT -->
 <div class="page-content">
+<div style="max-width:1200px;margin:0 auto;padding:0 32px;" class="about-inner-wrap">
 
   <!-- ── OUR STORY ── -->
   <div class="about-story-grid">
@@ -322,17 +331,37 @@ body{background:#ffffff !important;background-image:none !important;background-a
           <h3 class="team-card-name">Dr. Neethu B. Deepak</h3>
           <p class="team-card-role">Ayurvedic Physician &amp; Panchakarma Specialist</p>
           <p class="team-card-bio">Graduated in Ayurvedic Medicine from Mahatma Gandhi University, Kerala. Expert in Keraleeya Panchakarma. Specialises in skin diseases, PCOD, spondylitic conditions, arthritis and lifestyle disorders.</p>
+          <button class="team-details-btn" onclick="toggleDetails(this)">View Details <i class="fas fa-chevron-down"></i></button>
+          <div class="team-details-panel">
+            <div class="team-details-item"><i class="fas fa-graduation-cap"></i><span><strong>Qualification:</strong> BAMS — Mahatma Gandhi University, Kerala</span></div>
+            <div class="team-details-item"><i class="fas fa-hospital"></i><span><strong>Previous:</strong> National Research Institute for Panchakarma, Cheruthuruthy</span></div>
+            <div class="team-details-item"><i class="fas fa-hospital"></i><span><strong>Previous:</strong> Nagarjuna Ayurvedic Centre, Kalady</span></div>
+            <div class="team-details-item"><i class="fas fa-leaf"></i><span><strong>Speciality:</strong> Keraleeya Panchakarma, Women's Health, Skin &amp; Lifestyle Disorders</span></div>
+            <div class="team-details-tags">
+              <span>Panchakarma</span><span>Skin Diseases</span><span>PCOD</span><span>Spondylosis</span><span>Arthritis</span>
+            </div>
+          </div>
           <a href="dr-neethu.html" class="team-read-more">Read More →</a>
         </div>
       </div>
 
-      <!-- Dr. Neethu B. Deepak -->
+      <!-- Dr. Neethu B. Deepak (2nd card - keeping as is) -->
       <div class="team-card">
         <img src="02.jpg" alt="Dr. Neethu B. Deepak" class="team-card-img"/>
         <div class="team-card-body">
           <h3 class="team-card-name">Dr. Neethu B. Deepak</h3>
           <p class="team-card-role">Ayurvedic Physician &amp; Panchakarma Specialist</p>
           <p class="team-card-bio">Graduated in Ayurvedic Medicine from Mahatma Gandhi University, Kerala. Expert in Keraleeya Panchakarma. Specialises in skin diseases, PCOD, spondylitic conditions, arthritis and lifestyle disorders.</p>
+          <button class="team-details-btn" onclick="toggleDetails(this)">View Details <i class="fas fa-chevron-down"></i></button>
+          <div class="team-details-panel">
+            <div class="team-details-item"><i class="fas fa-graduation-cap"></i><span><strong>Qualification:</strong> BAMS — Mahatma Gandhi University, Kerala</span></div>
+            <div class="team-details-item"><i class="fas fa-hospital"></i><span><strong>Previous:</strong> National Research Institute for Panchakarma, Cheruthuruthy</span></div>
+            <div class="team-details-item"><i class="fas fa-hospital"></i><span><strong>Previous:</strong> Nagarjuna Ayurvedic Centre, Kalady</span></div>
+            <div class="team-details-item"><i class="fas fa-leaf"></i><span><strong>Speciality:</strong> Keraleeya Panchakarma, Women's Health, Skin &amp; Lifestyle Disorders</span></div>
+            <div class="team-details-tags">
+              <span>Panchakarma</span><span>Skin Diseases</span><span>PCOD</span><span>Spondylosis</span><span>Arthritis</span>
+            </div>
+          </div>
           <a href="dr-neethu.html" class="team-read-more">Read More →</a>
         </div>
       </div>
@@ -343,23 +372,91 @@ body{background:#ffffff !important;background-image:none !important;background-a
         <div class="team-card-body">
           <h3 class="team-card-name">Dr. Anjna Nadakkavil Chandran</h3>
           <p class="team-card-role">DHA-Registered Ayurvedic Physician</p>
-          <p class="team-card-bio">DHA-registered Ayurvedic medical practitioner and University rank holder with MSc in Health and Yoga Therapy. Specialises in skin conditions (eczema), musculoskeletal disorders (cervical/lumbar spondylosis, sciatica, arthritis, frozen shoulder), gynecological concerns (PCOS, menstrual disorders), metabolic and lifestyle disorders, and general wellness management.</p>
+          <p class="team-card-bio">DHA-registered Ayurvedic medical practitioner and University rank holder with MSc in Health and Yoga Therapy. Specialises in skin conditions, musculoskeletal disorders, gynaecological concerns and lifestyle disorders.</p>
+          <button class="team-details-btn" onclick="toggleDetails(this)">View Details <i class="fas fa-chevron-down"></i></button>
+          <div class="team-details-panel">
+            <div class="team-details-item"><i class="fas fa-graduation-cap"></i><span><strong>Qualification:</strong> BAMS, MSc Health &amp; Yoga Therapy</span></div>
+            <div class="team-details-item"><i class="fas fa-trophy"></i><span><strong>Achievement:</strong> University Rank Holder</span></div>
+            <div class="team-details-item"><i class="fas fa-id-card"></i><span><strong>Registration:</strong> DHA-Registered Practitioner</span></div>
+            <div class="team-details-item"><i class="fas fa-leaf"></i><span><strong>Speciality:</strong> Skin Conditions, Musculoskeletal, Women's Health, Yoga Therapy</span></div>
+            <div class="team-details-tags">
+              <span>Eczema</span><span>Spondylosis</span><span>PCOS</span><span>Arthritis</span><span>Yoga</span>
+            </div>
+          </div>
           <a href="dr-anjna.html" class="team-read-more">Read More →</a>
         </div>
       </div>
 
-      <!-- Mr. Arun Thomas -->
+      <!-- Dr. Kavya Premchand -->
+      <div class="team-card">
+        <img src="02.jpg" alt="Dr. Kavya Premchand" class="team-card-img"/>
+        <div class="team-card-body">
+          <h3 class="team-card-name">Dr. Kavya Premchand</h3>
+          <p class="team-card-role">BAMS | PG Diploma in Cosmetology | YIC (Yoga)</p>
+          <p class="team-card-bio">Ayurveda physician with over 5 years of clinical experience. Specialises in musculoskeletal disorders, skin &amp; hair care, digestive disorders, lifestyle diseases and Ayurvedic cosmetology.</p>
+          <button class="team-details-btn" onclick="toggleDetails(this)">View Details <i class="fas fa-chevron-down"></i></button>
+          <div class="team-details-panel">
+            <div class="team-details-item"><i class="fas fa-graduation-cap"></i><span><strong>Qualification:</strong> BAMS — PNPS Ayurveda Medical College, Kanhangad</span></div>
+            <div class="team-details-item"><i class="fas fa-certificate"></i><span><strong>PG Diploma:</strong> Cosmetology</span></div>
+            <div class="team-details-item"><i class="fas fa-om"></i><span><strong>Yoga:</strong> YIC — S-VYASA, Bengaluru</span></div>
+            <div class="team-details-item"><i class="fas fa-hospital"></i><span><strong>Previous:</strong> Itoozi Ayurveda Hospital, Indian Naval Academy (Ezhimala), Jeevakeeyam Ayurveda Research Hospital (RMO)</span></div>
+            <div class="team-details-item"><i class="fas fa-clock"></i><span><strong>Experience:</strong> 5+ years clinical practice</span></div>
+            <div class="team-details-tags">
+              <span>Cosmetology</span><span>Skin &amp; Hair</span><span>Joint Pain</span><span>Digestive</span><span>Yoga</span>
+            </div>
+          </div>
+          <a href="dr-kavya.html" class="team-read-more">Read More →</a>
+        </div>
+      </div>
+
+      <!-- Mr. Arun Thomas
       <div class="team-card">
         <div class="team-card-avatar">🧑‍⚕️</div>
         <div class="team-card-body">
           <h3 class="team-card-name">Mr. Arun Thomas</h3>
           <p class="team-card-role">Senior Physiotherapist</p>
           <p class="team-card-bio">BPT, MPT (Orthopaedics) with expertise in manual therapy, sports rehabilitation and neurological physiotherapy. Has worked with professional athletes and post-surgical rehabilitation patients.</p>
+          <button class="team-details-btn" onclick="toggleDetails(this)">View Details <i class="fas fa-chevron-down"></i></button>
+          <div class="team-details-panel">
+            <div class="team-details-item"><i class="fas fa-graduation-cap"></i><span><strong>Qualification:</strong> BPT, MPT (Orthopaedics)</span></div>
+            <div class="team-details-item"><i class="fas fa-leaf"></i><span><strong>Speciality:</strong> Manual Therapy, Sports Rehabilitation, Neurological Physiotherapy</span></div>
+            <div class="team-details-tags">
+              <span>Manual Therapy</span><span>Sports Rehab</span><span>Neurology</span>
+            </div>
+          </div>
         </div>
       </div>
 
-    </div>
+    </div> -->
+
+    <style>
+      .team-details-btn{margin-top:12px;margin-bottom:4px;background:linear-gradient(135deg,#6B8C3E,#8bc34a);color:#fff !important;border:none !important;border-radius:50px !important;padding:9px 22px !important;font-family:'Raleway',sans-serif !important;font-size:0.78rem !important;font-weight:700 !important;cursor:pointer !important;display:inline-flex !important;align-items:center !important;gap:8px !important;transition:all 0.3s !important;letter-spacing:0.04em !important;width:auto !important;box-shadow:0 4px 12px rgba(107,140,62,0.25) !important;}
+      .team-details-btn:hover{background:linear-gradient(135deg,#4a6b2a,#6B8C3E) !important;transform:translateY(-2px) !important;box-shadow:0 6px 18px rgba(107,140,62,0.35) !important;}
+      .team-details-btn i{transition:transform 0.3s;font-size:0.75rem !important;}
+      .team-details-btn.open i{transform:rotate(180deg);}
+      .team-details-panel{max-height:0 !important;overflow:hidden !important;transition:max-height 0.4s ease, padding 0.3s ease !important;margin-top:0 !important;background:linear-gradient(135deg,#f0f7e8,#e8f5d8) !important;border:1px solid rgba(107,140,62,0.25) !important;border-radius:12px !important;padding:0 16px !important;text-align:left !important;}
+      .team-details-panel.open{max-height:600px !important;padding:16px !important;margin-top:12px !important;}
+      .team-details-item{display:flex !important;align-items:flex-start !important;gap:10px !important;margin-bottom:10px !important;font-family:'Raleway',sans-serif !important;font-size:0.82rem !important;color:#2d5a0a !important;line-height:1.5 !important;}
+      .team-details-item i{color:#6B8C3E !important;font-size:0.8rem !important;margin-top:3px !important;flex-shrink:0 !important;width:14px !important;}
+      .team-details-item span{color:#2d5a0a !important;}
+      .team-details-item strong{color:#1a3a08 !important;}
+      .team-details-tags{display:flex !important;flex-wrap:wrap !important;gap:6px !important;margin-top:8px !important;padding-top:8px !important;border-top:1px solid rgba(107,140,62,0.2) !important;}
+      .team-details-tags span{background:rgba(107,140,62,0.15) !important;border:1px solid rgba(107,140,62,0.35) !important;color:#2d5a0a !important;border-radius:50px !important;padding:4px 12px !important;font-family:'Raleway',sans-serif !important;font-size:0.72rem !important;font-weight:700 !important;}
+    </style>
+    <script>
+    function toggleDetails(btn) {
+      var panel = btn.nextElementSibling;
+      var isOpen = panel.classList.contains('open');
+      document.querySelectorAll('.team-details-panel').forEach(function(p){ p.classList.remove('open'); });
+      document.querySelectorAll('.team-details-btn').forEach(function(b){ b.classList.remove('open'); b.innerHTML = b.innerHTML.replace('Hide Details','View Details'); });
+      if (!isOpen) {
+        panel.classList.add('open');
+        btn.classList.add('open');
+      }
+    }
+    </script>
   </div>
+</div>
 
   <!-- ── OUR JOURNEY (Timeline) ── -->
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-bottom:72px">
@@ -411,7 +508,7 @@ body{background:#ffffff !important;background-image:none !important;background-a
   </div>
 
   <!-- ── CTA ── -->
-  <div style="background:linear-gradient(135deg,#3b1f0e,#5a2d12);border-radius:20px;padding:56px 40px;text-align:center;color:#fff">
+  <div style="background:linear-gradient(135deg,#3b1f0e,#5a2d12);border:2px solid #6B8C3E;border-radius:20px;padding:56px 40px;text-align:center;color:#fff">
     <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;color:#C4A882;margin-bottom:12px">Begin Your Journey</p>
     <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;margin-bottom:16px">Experience the <em style="color:#C4A882">Shanthi Difference</em></h2>
     <p style="color:rgba(255,255,255,0.75);max-width:520px;margin:0 auto 32px;line-height:1.8">Book a consultation with our Ayurvedic physician and begin your personalised healing journey. Your path to wholeness starts here.</p>
@@ -421,18 +518,20 @@ body{background:#ffffff !important;background-image:none !important;background-a
     </div>
   </div>
 
-</div>
+</div><!-- close inner container -->
+
+</div><!-- close page-content -->
 
 
 <style>
-.footer{background:#fff !important;padding:0 !important;color:#333 !important;border-top:none !important;}
+.footer{background:#fff !important;padding:0 !important;color:#333 !important;border-top:none !important;position:relative !important;left:50% !important;right:50% !important;width:100vw !important;max-width:none !important;margin-left:-50vw !important;margin-right:-50vw !important;}
 .footer::before{display:none !important;content:none !important;}
 .footer::after{display:none !important;content:none !important;}
-.footer-main{position:relative !important;z-index:auto !important;padding:60px 0 40px !important;background:linear-gradient(135deg,#f8faf6 0%,#f0f7ec 50%,#f5faf2 100%) !important;border-top:1px solid rgba(107,140,62,0.1) !important;}
+.footer-main{position:relative !important;z-index:auto !important;padding:60px 0 40px !important;background:linear-gradient(135deg,#f8faf6 0%,#f0f7ec 50%,#f5faf2 100%) !important;border-top:1px solid rgba(107,140,62,0.1) !important;width:100% !important;max-width:none !important;}
 .footer-locations{padding:60px 0 40px;border-bottom:1px solid rgba(0,0,0,0.08)}
 .footer-grid{display:grid !important;grid-template-columns:1.8fr 1fr 1fr 1.8fr !important;gap:40px !important;}
 .footer-brand{padding-right:20px}
-.footer-brand img{height:80px;margin-bottom:16px;background:#fff;padding:12px 20px;border-radius:14px;border:2px solid rgba(107,140,62,0.15);box-shadow:0 4px 16px rgba(0,0,0,0.06);}
+.footer-brand img{height:auto;width:280px;max-width:320px;object-fit:contain;margin-bottom:16px;background:#fff;padding:14px 24px;border-radius:14px;border:2px solid rgba(107,140,62,0.15);box-shadow:0 4px 16px rgba(0,0,0,0.06);}
 .footer-brand p{font-family:'Raleway',sans-serif;font-size:0.88rem;line-height:1.8;color:#666 !important;margin-bottom:24px;max-width:280px}
 .footer-social{display:flex;gap:10px}
 .footer-social a{width:40px;height:40px;border-radius:12px;background:#fff !important;border:1px solid rgba(107,140,62,0.15) !important;display:flex;align-items:center;justify-content:center;color:#6B8C3E !important;font-size:0.95rem;transition:all 0.3s;text-decoration:none;}
@@ -447,7 +546,7 @@ body{background:#ffffff !important;background-image:none !important;background-a
 .footer-contact-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;padding:6px 0}
 .footer-contact-item i{width:28px;height:28px;border-radius:8px;background:rgba(107,140,62,0.1) !important;display:flex;align-items:center;justify-content:center;color:#6B8C3E !important;font-size:0.75rem;flex-shrink:0;}
 .footer-contact-item span{font-family:'Raleway',sans-serif;font-size:0.88rem;color:#333 !important;line-height:1.5;font-weight:500}
-.footer-bottom{padding:20px 0 !important;background:linear-gradient(135deg,#3d2510,#5c3a1e) !important;border-bottom:4px solid #8bc34a !important;border-top:none !important;width:100%;}
+.footer-bottom{padding:20px 0 !important;background:linear-gradient(135deg,#3d2510,#5c3a1e) !important;border-bottom:4px solid #8bc34a !important;border-top:none !important;width:100% !important;max-width:none !important;}
 .footer-bottom p{font-family:'Raleway',sans-serif;font-size:0.82rem;color:#fff !important;font-weight:500}
 .footer-bottom a{color:#ffd699 !important;transition:color 0.3s;text-decoration:none;}
 .footer-bottom a:hover{color:#fff !important}
@@ -513,6 +612,7 @@ body{background:#ffffff !important;background-image:none !important;background-a
     <div style="max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;position:relative;">
       <p>&copy; 2024 Shanthi Wellness. All rights reserved.</p>
       <p>Designed with <i class="fas fa-heart" style="color:#ffd699"></i> for healing | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+      <a href="#" class="footer-top-arrow" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i class="fas fa-chevron-up"></i></a>
     </div>
   </div>
 </footer>
